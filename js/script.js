@@ -2082,23 +2082,33 @@ window.addEventListener("online", () => {
   if (!cloud.api) void bootstrapFirebase();
 });
 void bootstrapFirebase();
-// Ocultar insignia flotante de Netlify en DOM y Shadow DOM
-(function limpiarInsigniaNetlify() {
-  const ocultar = () => {
-    document.querySelectorAll("div, a, aside, netlify-badge").forEach((el) => {
-      const texto = (el.textContent || "").trim();
-      const shadowTexto = el.shadowRoot ? el.shadowRoot.innerHTML : "";
+// Eliminar iframe flotante de insignia de Netlify
+(function eliminarIframeNetlify() {
+  const borrar = () => {
+    document.querySelectorAll("iframe, #nl-badge, .nl-wrap").forEach((el) => {
+      const src = (el.getAttribute("src") || "").toLowerCase();
+      const title = (el.getAttribute("title") || "").toLowerCase();
+      const id = (el.id || "").toLowerCase();
+      const estilo = getComputedStyle(el);
+      const esFlotanteEsquina =
+        estilo.position === "fixed" &&
+        parseInt(estilo.bottom || "999", 10) <= 40 &&
+        parseInt(estilo.right || "999", 10) <= 40;
+
       if (
-        texto === "Powered by Netlify" ||
-        shadowTexto.includes("Powered by Netlify") ||
-        (el.tagName && el.tagName.toLowerCase().includes("netlify"))
+        src.includes("netlify") ||
+        title.includes("netlify") ||
+        id.includes("netlify") ||
+        id === "nl-badge" ||
+        esFlotanteEsquina
       ) {
-        el.style.setProperty("display", "none", "important");
         el.remove();
       }
     });
   };
-  ocultar();
-  const observador = new MutationObserver(ocultar);
-  observador.observe(document.documentElement, { childList: true, subtree: true });
+  borrar();
+  new MutationObserver(borrar).observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+  });
 })();
