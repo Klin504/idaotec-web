@@ -2082,3 +2082,23 @@ window.addEventListener("online", () => {
   if (!cloud.api) void bootstrapFirebase();
 });
 void bootstrapFirebase();
+// Ocultar insignia flotante de Netlify en DOM y Shadow DOM
+(function limpiarInsigniaNetlify() {
+  const ocultar = () => {
+    document.querySelectorAll("div, a, aside, netlify-badge").forEach((el) => {
+      const texto = (el.textContent || "").trim();
+      const shadowTexto = el.shadowRoot ? el.shadowRoot.innerHTML : "";
+      if (
+        texto === "Powered by Netlify" ||
+        shadowTexto.includes("Powered by Netlify") ||
+        (el.tagName && el.tagName.toLowerCase().includes("netlify"))
+      ) {
+        el.style.setProperty("display", "none", "important");
+        el.remove();
+      }
+    });
+  };
+  ocultar();
+  const observador = new MutationObserver(ocultar);
+  observador.observe(document.documentElement, { childList: true, subtree: true });
+})();
