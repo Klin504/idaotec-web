@@ -498,3 +498,17 @@ dialog::backdrop { background: #102341b0; }
 }
 .cms-published-history { white-space: pre-line; }
 .cms-page .button:disabled { opacity: .7; cursor: default; transform: none; }
+/* Ocultar iframe de la insignia de Netlify */
+iframe[src*="netlify"],
+iframe[id*="netlify"],
+iframe[title*="Netlify"],
+div[id*="netlify-badge"],
+#nl-badge,
+.nl-wrap {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+}
